@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUNDRAISE | Make a Difference</title>
+<style>
+:root{
+ --navy:#10243b;--blue:#1769aa;--green:#15966c;--gold:#f2b84b;
+ --bg:#f4f7fb;--white:#fff;--text:#19283b;--muted:#718096;
+ --border:#e5ebf2;--red:#d94e5d;--shadow:0 8px 28px #10243b0d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+a{color:inherit;text-decoration:none}
+.brand{font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--navy)}
+.brand span{color:var(--green)}
+.btn{padding:11px 16px;border-radius:9px;background:var(--green);color:#fff;font-weight:700}
+.btn:hover{filter:brightness(.94)}
+.btn.blue{background:var(--blue)}
+.btn.light{background:#eaf2f9;color:var(--navy)}
+.btn.red{background:#fff0f1;color:var(--red)}
+.btn.dark{background:var(--navy)}
+.btn.small{padding:7px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
+.top-actions{display:flex;align-items:center;gap:10px}
+.navlinks{display:flex;align-items:center;gap:22px;color:#526276;font-size:14px}
+.navlinks a:hover{color:var(--green)}
+.hero{background:linear-gradient(115deg,#10243b,#174d70);color:white;padding:75px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.08;max-width:680px}
+.hero p{color:#d4e3ed;line-height:1.7;margin:20px 0;max-width:580px}
+.hero-stat{background:#ffffff13;border:1px solid #ffffff2b;padding:25px;border-radius:18px}
+.hero-stat strong{font-size:36px;display:block;margin:10px 0}
+.container{width:min(1180px,92%);margin:35px auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 18px}
+.section-head h2{font-size:25px;color:var(--navy)}
+.grid{display:grid;gap:18px}
+.campaign-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+.card-body{padding:18px}
+.campaign-img{height:175px;background:linear-gradient(135deg,#d9e9ed,#a8c8d0);display:grid;place-items:center;color:#527084;font-size:45px;overflow:hidden}
+.campaign-img img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#147a5a;background:#e5f6ef;padding:5px 9px;border-radius:20px}
+.campaign-title{font-size:18px;margin:12px 0 7px;color:var(--navy)}
+.progress{height:8px;background:#edf1f5;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress div{height:100%;background:var(--green)}
+.money-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.money-row b{color:var(--navy);font-size:14px}
+.card-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.auth-wrap{min-height:100vh;background:linear-gradient(135deg,#10243b,#1769aa);display:grid;place-items:center;padding:20px}
+.auth-card{background:#fff;width:min(440px,100%);padding:30px;border-radius:18px;box-shadow:var(--shadow)}
+.auth-card h2{margin:18px 0 7px;color:var(--navy)}
+.auth-card>p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:#34465c}
+.field input,.field select,.field textarea{padding:12px;border:1px solid var(--border);border-radius:9px;outline:none;background:#fff;width:100%;color:var(--text)}
+.field textarea{min-height:105px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.auth-card .btn{width:100%}
+.auth-switch{margin-top:17px;text-align:center;font-size:13px;color:var(--muted)}
+.link{color:var(--blue);font-weight:700;cursor:pointer}
+.app-layout{display:flex;min-height:calc(100vh - 72px)}
+.sidebar{width:245px;background:var(--navy);padding:23px 15px;color:white;flex-shrink:0}
+.sidebar .brand{color:white;margin:5px 10px 30px}
+.side-label{font-size:10px;color:#93a9bc;letter-spacing:1.5px;margin:22px 12px 9px}
+.side-nav button{width:100%;display:block;text-align:left;background:none;color:#c9d8e5;padding:12px;border-radius:9px;margin:3px 0}
+.side-nav button:hover,.side-nav button.active{background:#ffffff18;color:white}
+.workspace{flex:1;min-width:0;padding:27px 3.5%}
+.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}
+.page-title h1{font-size:25px;color:var(--navy)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:20px}
+.stat-icon{font-size:22px}
+.stat .number{font-size:27px;font-weight:900;margin:10px 0;color:var(--navy)}
+.stat .label{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:14px;color:var(--navy)}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:550px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#edf2f7;color:#536579}
+.status.approved,.status.completed{background:#e3f6ed;color:#14815c}
+.status.pending{background:#fff3dc;color:#a16b0c}
+.status.rejected{background:#ffeaec;color:#b53645}
+.status.paid{background:#e8f0ff;color:#2859a8}
+.notice{background:#fff8e8;color:#825f20;border:1px solid #f1dfb5;border-radius:10px;padding:13px;font-size:12px;line-height:1.6;margin:15px 0}
+.notification{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px}
+.notification.unread{background:#f0f8ff;margin:0 -10px;padding:13px 10px}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.profile-circle{width:40px;height:40px;background:#e4f2ec;color:var(--green);border-radius:50%;display:grid;place-items:center;font-weight:900}
+.mobile-toggle{display:none;background:none;font-size:22px;color:var(--navy)}
+.toast{position:fixed;bottom:20px;right:20px;background:#10243b;color:white;padding:13px 18px;border-radius:10px;z-index:50;display:none;box-shadow:var(--shadow)}
+.footer{background:#10243b;color:#d5e1ea;padding:35px 6%;margin-top:50px}
+.footer .brand{color:#fff}
+.modal-bg{position:fixed;inset:0;background:#071727a8;display:none;place-items:center;padding:20px;z-index:30}
+.modal-bg.show{display:grid}
+.modal{background:white;border-radius:16px;padding:25px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head button{background:#edf2f7;padding:7px 11px;border-radius:8px}
+@media(max-width:950px){.campaign-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr;padding:50px 6%}
+ .navlinks{display:none}
+ .campaign-grid,.two,.three{grid-template-columns:1fr}
+ .sidebar{position:fixed;top:72px;bottom:0;left:0;z-index:15;transform:translateX(-105%);transition:.2s}
+ .sidebar.open{transform:translateX(0)}
+ .mobile-toggle{display:block}
+ .workspace{padding:20px 4%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat{padding:14px}
+ .stat .number{font-size:22px}
+ .page-title h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="publicHeader">
+ <div class="brand">FUND<span>RAISE</span></div>
+ <nav class="navlinks">
+  <a href="#campaigns">Explore campaigns</a>
+  <a href="#advertisements">Advertisements</a>
+  <a href="#how">How it works</a>
+  <a href="#about">About</a>
+ </nav>
+ <div class="top-actions">
+  <button class="btn light" onclick="openAuth('login')">Log in</button>
+  <button class="btn" onclick="openAuth('register')">Join now</button>
+ </div>
+</header>
+
+<section id="publicHome">
+ <div class="hero">
+  <div>
+   <span class="tag">TOGETHER WE CAN DO MORE</span>
+   <h1>Every good cause deserves a chance.</h1>
+   <p>Discover meaningful fundraising campaigns, support people in need and help turn important dreams into reality.</p>
+   <button class="btn" onclick="openAuth('register')">Start a fundraiser →</button>
+   <button class="btn light" onclick="document.getElementById('campaigns').scrollIntoView({behavior:'smooth'})">Explore campaigns</button>
+  </div>
+  <div class="hero-stat">
+   <div class="muted" style="color:#d4e3ed">COMMUNITY IMPACT</div>
+   <strong id="publicTotal">KSh 0</strong>
+   <div style="color:#d4e3ed">Total funds raised in published demo campaigns</div>
+   <div style="display:flex;gap:25px;margin-top:25px">
+    <div><strong style="font-size:23px" id="publicCampaignCount">0</strong><div class="muted" style="color:#d4e3ed">Campaigns</div></div>
+    <div><strong style="font-size:23px" id="publicUserCount">0</strong><div class="muted" style="color:#d4e3ed">Members</div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="container" id="campaigns">
+  <div class="section-head"><div><h2>Featured fundraisers</h2><p class="muted">Support a campaign that matters.</p></div>
+   <button class="btn light" onclick="openAuth('register')">Create a fundraiser</button>
+  </div>
+  <div class="grid campaign-grid" id="publicCampaigns"></div>
+  <div class="empty hidden" id="noPublicCampaigns">No published campaigns yet. Be the first to start one!</div>
+ </div>
+
+ <div class="container" id="advertisements">
+  <div class="section-head"><div><h2>Sponsored advertisements</h2><p class="muted">Discover businesses and individuals advertising on FUNDRAISE.</p></div></div>
+  <div class="grid campaign-grid" id="publicAds"></div>
+  <div class="empty hidden" id="noPublicAds">No active advertisements at the moment.</div>
+ </div>
+
+ <div class="container" id="socialSection">
+  <div class="section-head"><div><h2>Connect with us</h2><p class="muted">Follow our social media platforms.</p></div></div>
+  <div class="grid three" id="publicSocialLinks"></div>
+ </div>
+
+ <div class="container" id="how">
+  <div class="section-head"><div><h2>How FUNDRAISE works</h2><p class="muted">A transparent process from request to support.</p></div></div>
+  <div class="grid three">
+   <div class="panel"><div class="stat-icon">📝</div><h3>Create a campaign</h3><p class="muted">Set out your purpose, target and supporting information.</p></div>
+   <div class="panel"><div class="stat-icon">🔎</div><h3>Admin review</h3><p class="muted">Campaigns are reviewed before they appear publicly.</p></div>
+   <div class="panel"><div class="stat-icon">🤝</div><h3>Community support</h3><p class="muted">Supporters contribute and campaign totals are updated.</p></div>
+  </div>
+ </div>
+ <div class="container" id="about"><div class="panel"><h2>Fundraising with accountability</h2><p class="muted">FUNDRAISE is a demonstration platform concept. Campaign approval, payment handling and withdrawals must be supported by real verification, secure payment integrations and financial controls before public launch.</p></div></div>
+ <footer class="footer"><div class="brand">FUND<span>RAISE</span></div><p style="margin-top:12px;font-size:13px">Bringing communities together to make a difference.</p><p style="margin-top:20px;font-size:11px">© 2026 FUNDRAISE. Demo platform.</p></footer>
+</section>
+
+<section id="authScreen" class="auth-wrap hidden">
+ <div class="auth-card">
+  <div class="brand">FUND<span>RAISE</span></div>
+  <h2 id="authTitle">Welcome back</h2>
+  <p id="authDescription">Log in to your account.</p>
+  <form id="authForm">
+   <div class="field hidden" id="nameField"><label>Full name</label><input id="authName" autocomplete="name"></div>
+   <div class="field"><label>Email address</label><input id="authEmail" type="email" required autocomplete="email"></div>
+   <div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div>
+   <button class="btn" id="authSubmit">Log in</button>
+  </form>
+  <div style="text-align:right;margin-top:13px"><a class="link" onclick="startPasswordReset()">Forgot password?</a></div>
+  <div class="auth-switch"><span id="authSwitchText">New to FUNDRAISE?</span> <a class="link" id="authSwitch">Create account</a></div>
+  <p class="muted" style="margin-top:20px">Demo admin: admin@fundraise.demo / Fundraise@123</p>
+  <div class="notice">This demonstration stores accounts in the browser. It is not secure authentication for real users.</div>
+  <button class="btn light" style="width:100%" onclick="showPublic()">← Back to website</button>
+ </div>
+</section>
+
+<section id="dashboardApp" class="hidden">
+ <header class="topbar">
+  <button class="mobile-toggle" id="menuToggle">☰</button>
+  <div class="brand">FUND<span>RAISE</span></div>
+  <div class="top-actions">
+   <button class="btn light" onclick="showPublic()">View website</button>
+   <div class="profile-circle" id="topAvatar">U</div>
+   <button class="btn red small" onclick="logout()">Log out</button>
+  </div>
+ </header>
+ <div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+   <div class="brand">FUND<span>RAISE</span></div>
+   <div class="side-label">WORKSPACE</div>
+   <nav class="side-nav" id="sideNav"></nav>
+   <div class="side-label">ACCOUNT</div>
+   <nav class="side-nav">
+    <button onclick="showPage('profile')">👤 My profile</button>
+    <button onclick="logout()">↪ Log out</button>
+   </nav>
+   <p class="muted" style="color:#9fb2c5;margin:25px 10px;font-size:11px">FUNDRAISE DEMO v1.0</p>
+  </aside>
+  <main class="workspace">
+   <div class="page-title"><div><h1 id="pageTitle">Dashboard</h1><p class="muted" id="welcomeText">Welcome to your account.</p></div><div id="roleBadge" class="tag">MEMBER</div></div>
+   <div id="pageContent"></div>
+  </main>
+ </div>
+</section>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><div class="modal-head"><h3 id="modalTitle">Details</h3><button onclick="closeModal()">✕</button></div><div id="modalContent"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="fundraise_demo_database_v1";
+const ADMIN_EMAIL="admin@fundraise.demo";
+const ADMIN_PASSWORD="Fundraise@123";
+const PLATFORM_FEE=5;
+const AD_PRICE_USD=5;
+const AD_DURATION=3*24*60*60*1000;
+
+const BANKS={
+ "Kenya":["Equity Bank","KCB Bank","Co-operative Bank","Absa Bank Kenya","NCBA Bank","Stanbic Bank","DTB Kenya","I&M Bank"],
+ "United States":["Chase","Bank of America","Wells Fargo","Citibank","US Bank"],
+ "United Kingdom":["Barclays","HSBC UK","Lloyds Bank","NatWest","Santander UK"],
+ "Canada":["RBC Royal Bank","TD Canada Trust","Scotiabank","BMO","CIBC"],
+ "Nigeria":["Access Bank","GTBank","Zenith Bank","First Bank","UBA"],
+ "South Africa":["Standard Bank","FNB","Absa","Nedbank","Capitec"],
+ "India":["State Bank of India","HDFC Bank","ICICI Bank","Axis Bank"],
+ "United Arab Emirates":["Emirates NBD","First Abu Dhabi Bank","ADCB","Dubai Islamic Bank"],
+ "Australia":["Commonwealth Bank","ANZ","Westpac","NAB"],
+ "Germany":["Deutsche Bank","Commerzbank","Sparkasse"],
+ "France":["BNP Paribas","Crédit Agricole","Société Générale"],
+ "Ghana":["GCB Bank","Ecobank Ghana","Absa Ghana","Stanbic Ghana"],
+ "Tanzania":["CRDB Bank","NMB Bank","NBC Tanzania"],
+ "Uganda":["Stanbic Uganda","Centenary Bank","DFCU Bank"]
+};
+
+let db=loadDB(),session=null,authMode="login",activePage="dashboard";
+
+function loadDB(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&x.users&&x.campaigns){
+   x.donations ||= [];
+   x.withdrawals ||= [];
+   x.notifications ||= [];
+   x.wallet ||= {balance:0,totalDonations:0,totalFees:0};
+   x.partners ||= [];
+   x.settings ||= {fee:PLATFORM_FEE};
+   x.socialPlatforms ||= [];
+   x.ads ||= [];
+   x.passwordResets ||= {};
+   return x;
+  }
+ }catch(e){}
+ return {
+  users:[],campaigns:[],donations:[],withdrawals:[],notifications:[],
+  wallet:{balance:0,totalDonations:0,totalFees:0},
+  partners:[],settings:{fee:PLATFORM_FEE},
+  socialPlatforms:[],ads:[],passwordResets:{}
+ };
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function money(n,c="KSh"){return c+" "+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2800);
+}
+function getUser(){return db.users.find(u=>u.id===session?.id)}
+function isAdmin(){return session?.role==="admin"}
+function campaigns(){return db.campaigns}
+function userCampaigns(){return campaigns().filter(c=>c.ownerId===session.id)}
+function publicCampaigns(){return campaigns().filter(c=>c.status==="approved")}
+function notify(userId,title,message){
+ db.notifications.unshift({id:id(),userId,title,message,date:new Date().toLocaleString(),read:false});
+ save();
+}
+function validWebURL(value){
+ try{
+  const u=new URL(value);
+  return ["http:","https:"].includes(u.protocol);
+ }catch(e){return false}
+}
+
+function init(){
+ if(!db.users.some(u=>u.email===ADMIN_EMAIL)){
+  db.users.push({id:"official-admin-account",name:"Platform Administrator",email:ADMIN_EMAIL,password:ADMIN_PASSWORD,role:"admin",created:new Date().toLocaleDateString(),status:"active"});
+  save();
+ }
+ expireAds();
+ renderPublic();
+}
+
+function showPublic(){
+ document.getElementById("publicHeader").classList.remove("hidden");
+ document.getElementById("publicHome").classList.remove("hidden");
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("dashboardApp").classList.add("hidden");
+ renderPublic();window.scrollTo(0,0);
+}
+
+function openAuth(mode){
+ authMode=mode;
+ document.getElementById("publicHeader").classList.add("hidden");
+ document.getElementById("publicHome").classList.add("hidden");
+ document.getElementById("dashboardApp").classList.add("hidden");
+ document.getElementById("authScreen").classList.remove("hidden");
+ const reg=mode==="register";
+ document.getElementById("authTitle").textContent=reg?"Create your account":"Welcome back";
+ document.getElementById("authDescription").textContent=reg?"Join the FUNDRAISE community.":"Log in to your account.";
+ document.getElementById("nameField").classList.toggle("hidden",!reg);
+ document.getElementById("authName").required=reg;
+ document.getElementById("authSubmit").textContent=reg?"Create account":"Log in";
+ document.getElementById("authSwitchText").textContent=reg?"Already have an account?":"New to FUNDRAISE?";
+ document.getElementById("authSwitch").textContent=reg?"Log in":"Create account";
+ document.getElementById("authForm").reset();
+}
+
+document.getElementById("authSwitch").onclick=()=>openAuth(authMode==="login"?"register":"login");
+
+document.getElementById("authForm").onsubmit=e=>{
+ e.preventDefault();
+ const email=document.getElementById("authEmail").value.trim().toLowerCase();
+ const password=document.getElementById("authPassword").value;
+ if(authMode==="register"){
+  if(db.users.some(u=>u.email===email)){toast("Email already registered.");return}
+  const name=document.getElementById("authName").value.trim();
+  if(!name){toast("Enter your name.");return}
+  const u={id:id(),name,email,password,role:"user",created:new Date().toLocaleDateString(),status:"active"};
+  db.users.push(u);save();session={id:u.id,role:"user"};enterApp();
+ }else{
+  const u=db.users.find(x=>x.email===email&&x.password===password);
+  if(!u){toast("Incorrect email or password.");return}
+  if(u.status==="suspended"){toast("This account is suspended.");return}
+  session={id:u.id,role:u.role};enterApp();
+ }
+};
+
+function startPasswordReset(){
+ openModal("Reset your password",`
+  <p class="muted">Enter the email address registered with your FUNDRAISE account.</p>
+  <form id="resetEmailForm" style="margin-top:15px">
+   <div class="field"><label>Registered email</label><input id="resetEmail" type="email" required></div>
+   <button class="btn" style="width:100%">Continue</button>
+  </form>
+ `);
+ document.getElementById("resetEmailForm").onsubmit=e=>{
+  e.preventDefault();
+  const email=document.getElementById("resetEmail").value.trim().toLowerCase();
+  const user=db.users.find(u=>u.email===email);
+  if(!user){toast("No account found with that email.");return}
+  const code=String(Math.floor(100000+Math.random()*900000));
+  db.passwordResets[email]={code,expires:Date.now()+15*60*1000};
+  save();
+  openModal("Verify reset code",`
+   <div class="notice">DEMO RESET CODE: <b style="font-size:20px">${code}</b><br>This code expires in 15 minutes. A real application must send this code to the user's verified email.</div>
+   <form id="resetPasswordForm">
+    <div class="field"><label>Six-digit reset code</label><input id="resetCode" maxlength="6" required></div>
+    <div class="field"><label>New password</label><input id="newPassword" type="password" minlength="6" required></div>
+    <div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" minlength="6" required></div>
+    <button class="btn" style="width:100%">Reset password</button>
+   </form>
+  `);
+  document.getElementById("resetPasswordForm").onsubmit=ev=>{
+   ev.preventDefault();
+   const saved=db.passwordResets[email];
+   const entered=document.getElementById("resetCode").value.trim();
+   const pass=document.getElementById("newPassword").value;
+   const confirm=document.getElementById("confirmPassword").value;
+   if(!saved||saved.expires<Date.now()||saved.code!==entered){toast("Invalid or expired reset code.");return}
+   if(pass.length<6||pass!==confirm){toast("Passwords must match and contain at least 6 characters.");return}
+   user.password=pass;
+   delete db.passwordResets[email];
+   save();closeModal();openAuth("login");
+   document.getElementById("authEmail").value=email;
+   toast("Password reset successfully. Log in with your new password.");
+  };
+ };
+}
+
+function enterApp(){
+ document.getElementById("publicHeader").classList.add("hidden");
+ document.getElementById("publicHome").classList.add("hidden");
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("dashboardApp").classList.remove("hidden");
+ const u=getUser();
+ document.getElementById("topAvatar").textContent=(u.name||"U")[0].toUpperCase();
+ document.getElementById("roleBadge").textContent=isAdmin()?"ADMINISTRATOR":"MEMBER";
+ document.getElementById("welcomeText").textContent="Welcome, "+u.name+". Here is your account overview.";
+ buildNav();showPage("dashboard");
+}
+function logout(){session=null;showPublic()}
+document.getElementById("menuToggle").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+
+function renderPublic(){
+ const list=publicCampaigns();
+ const total=list.reduce((s,c)=>s+Number(c.raised||0),0);
+ document.getElementById("publicTotal").textContent=money(total);
+ document.getElementById("publicCampaignCount").textContent=list.length;
+ document.getElementById("publicUserCount").textContent=db.users.filter(u=>u.role==="user").length;
+ document.getElementById("noPublicCampaigns").classList.toggle("hidden",list.length>0);
+ document.getElementById("publicCampaigns").innerHTML=list.map(c=>campaignCard(c,true)).join("");
+ publicAdsHTML();
+ renderSocial();
+}
+
+function campaignCard(c,publicView=false){
+ const pct=Math.min(100,(Number(c.raised||0)/Math.max(1,Number(c.target)))*100);
+ return `<article class="card">
+ <div class="campaign-img">${c.image?`<img src="${esc(c.image)}" alt="Campaign image" onerror="this.style.display='none'">`:"🤝"}</div>
+ <div class="card-body">
+ <span class="tag">${esc(c.category)}</span>
+ <h3 class="campaign-title">${esc(c.title)}</h3>
+ <p class="muted">${esc(c.description).slice(0,115)}${c.description.length>115?"...":""}</p>
+ <div class="progress"><div style="width:${pct}%"></div></div>
+ <div class="money-row"><span><b>${money(c.raised)}</b><br>Raised</span><span style="text-align:right"><b>${money(c.target)}</b><br>Goal</span></div>
+ <div class="card-actions">
+ <button class="btn small" onclick="viewCampaign('${c.id}')">View campaign</button>
+ ${publicView?`<button class="btn light small" onclick="donate('${c.id}')">Donate</button>`:""}
+ </div></div></article>`;
+}
+
+function viewCampaign(cid){
+ const c=campaigns().find(x=>x.id===cid);if(!c)return;
+ const owner=db.users.find(u=>u.id===c.ownerId);
+ openModal(c.title,`<p class="muted">Organiser: ${esc(owner?.name||"Member")} · ${esc(c.category)}</p>
+ ${c.image?`<img src="${esc(c.image)}" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:12px 0">`:""}
+ <p style="line-height:1.7;margin:15px 0">${esc(c.description)}</p>
+ <div class="progress"><div style="width:${Math.min(100,c.raised/c.target*100)}%"></div></div>
+ <h2 style="color:var(--green)">${money(c.raised)} raised</h2><p class="muted">Campaign target: ${money(c.target)}</p>
+ <p class="muted" style="margin-top:12px">Campaign status: ${esc(c.status)}</p>
+ ${c.status==="approved"?`<button class="btn" style="margin-top:15px" onclick="closeModal();donate('${c.id}')">Support this campaign</button>`:""}`);
+}
+
+function openModal(title,content){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalContent").innerHTML=content;
+ document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+
+/* DONATIONS */
+function donate(cid){
+ const c=campaigns().find(x=>x.id===cid&&x.status==="approved");
+ if(!c){toast("Campaign is not available.");return}
+ if(!session){openAuth("login");toast("Log in to continue.");return}
+ openModal("Support this campaign",`
+ <p class="muted">Campaign: ${esc(c.title)}</p>
+ <form id="donationForm">
+ <div class="field"><label>Donation amount (KSh)</label><input id="donationAmount" type="number" min="10" step="1" required placeholder="e.g. 500"></div>
+ <div class="field"><label>Payment method (demo)</label><select id="donationMethod"><option>Simulated card payment</option><option>M-Pesa (simulation)</option><option>Airtel Money (simulation)</option><option>Bank transfer (simulation)</option></select></div>
+ <div class="field"><label>Display name</label><input id="donorName" placeholder="Anonymous" value="Anonymous"></div>
+ <button class="btn" style="width:100%">Simulate donation</button>
+ </form><div class="notice">No real payment will be made. This is a demonstration transaction.</div>`);
+ document.getElementById("donationForm").onsubmit=e=>{
+  e.preventDefault();
+  const amount=Number(document.getElementById("donationAmount").value);
+  if(amount<10){toast("Minimum demo donation is KSh 10.");return}
+  const fee=amount*Number(db.settings.fee)/100;
+  const net=amount-fee;
+  c.raised=Number(c.raised||0)+net;
+  db.donations.push({id:id(),campaignId:cid,ownerId:c.ownerId,donorId:session.id,amount,fee,net,method:document.getElementById("donationMethod").value,donorName:document.getElementById("donorName").value||"Anonymous",date:new Date().toLocaleString()});
+  db.wallet.balance+=amount;db.wallet.totalDonations+=amount;db.wallet.totalFees+=fee;
+  notify(c.ownerId,"New campaign support",`Your campaign "${c.title}" received a simulated contribution. Your raised total has been updated.`);
+  save();closeModal();renderPublic();toast("Demo donation recorded.");
+  if(session)showPage("dashboard");
+ };
+}
+
+/* ADVERTISEMENT SYSTEM */
+function expireAds(){
+ const now=Date.now();
+ let changed=false;
+ db.ads.forEach(a=>{
+  if(a.status==="active"&&a.expiresAt&&now>=a.expiresAt){
+   a.status="expired";changed=true;
+  }
+ });
+ if(changed)save();
+}
+
+/* NEW: READ, VALIDATE AND COMPRESS AN UPLOADED AD IMAGE */
+function readAdImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){
+   resolve("");
+   return;
+  }
+
+  const allowedTypes=["image/jpeg","image/png","image/webp"];
+
+  if(!allowedTypes.includes(file.type)){
+   reject(new Error("Please select a JPG, PNG or WEBP image."));
+   return;
+  }
+
+  if(file.size>5*1024*1024){
+   reject(new Error("Your image must be smaller than 5MB."));
+   return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+   const img=new Image();
+
+   img.onload=()=>{
+    const maxWidth=900;
+    const scale=Math.min(1,maxWidth/img.width);
+
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+
+    const context=canvas.getContext("2d");
+
+    if(!context){
+     reject(new Error("Your browser could not process this image."));
+     return;
+    }
+
+    context.drawImage(img,0,0,canvas.width,canvas.height);
+
+    resolve(canvas.toDataURL("image/jpeg",0.65));
+   };
+
+   img.onerror=()=>{
+    reject(new Error("Unable to process this image."));
+   };
+
+   img.src=reader.result;
+  };
+
+  reader.onerror=()=>{
+   reject(new Error("Unable to read the selected image."));
+  };
+
+  reader.readAsDataURL(file);
+ });
+}
+
+function publicAdsHTML(){
+ expireAds();
+ const list=db.ads.filter(a=>a.status==="active"&&a.expiresAt>Date.now());
+ document.getElementById("noPublicAds").classList.toggle("hidden",list.length>0);
+ document.getElementById("publicAds").innerHTML=list.map(a=>`
+  <article class="card">
+   <div class="campaign-img">${a.image?`<img src="${esc(a.image)}" alt="Advertisement" onerror="this.style.display='none'">`:"📢"}</div>
+   <div class="card-body">
+    <span class="tag">${esc(a.type)} advertisement</span>
+    <h3 class="campaign-title">${esc(a.title)}</h3>
+    <p class="muted">${esc(a.description)}</p>
+    <div class="card-actions">
+     ${a.link&&validWebURL(a.link)?`<a class="btn small" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">Visit advertiser</a>`:""}
+    </div>
+   </div>
+  </article>`).join("");
+}
+
+function adsHTML(){
+ expireAds();
+ const mine=db.ads.filter(a=>a.ownerId===session.id);
+
+ return `<div class="panel">
+  <h3>Advertise on FUNDRAISE</h3>
+  <p class="muted">Promote your personal project or business to visitors on our public website.</p>
+
+  <div class="notice"><b>Advertising price: $5 for 3 days.</b><br>Your advertisement will appear publicly after the demo payment is confirmed. After 72 hours it expires and requires another $5 payment to run again.</div>
+
+  <form id="adForm" style="margin-top:18px">
+
+   <div class="grid two">
+    <div class="field">
+     <label>Advertisement type</label>
+     <select id="adType">
+      <option>Personal</option>
+      <option>Business</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Advertisement title</label>
+     <input id="adTitle" maxlength="90" required placeholder="Your advert headline">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Description</label>
+    <textarea id="adDescription" required minlength="10" placeholder="Describe what you are advertising..."></textarea>
+   </div>
+
+   <div class="grid two">
+
+    <div class="field">
+     <label>Upload advertisement image</label>
+     <input
+      id="adImage"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+     >
+     <small class="muted">Choose an image from your phone or computer. JPG, PNG or WEBP. Maximum 5MB.</small>
+    </div>
+
+    <div class="field">
+     <label>Website or contact link</label>
+     <input id="adLink" type="url" placeholder="https://example.com">
+    </div>
+
+   </div>
+
+   <button class="btn" type="submit">Continue to payment · $5</button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>My advertisements</h3>
+
+  ${mine.length?`<div class="table-wrap"><table>
+   <tr><th>Advert</th><th>Type</th><th>Status</th><th>Expiry</th><th>Payment</th><th>Action</th></tr>
+
+   ${mine.map(a=>`<tr>
+    <td><b>${esc(a.title)}</b></td>
+    <td>${esc(a.type)}</td>
+    <td><span class="status ${a.status==="active"?"approved":a.status==="expired"?"rejected":"pending"}">${esc(a.status)}</span></td>
+    <td>${a.expiresAt?new Date(a.expiresAt).toLocaleString():"Not active"}</td>
+    <td>${esc(a.paymentStatus||"Unpaid")}</td>
+    <td>${a.status==="active"?"Running":`<button class="btn small" onclick="renewAd('${a.id}')">Pay $5 ${a.status==="expired"?"to renew":"to publish"}</button>`}</td>
+   </tr>`).join("")}
+
+  </table></div>`:'<div class="empty">You have not created any advertisements yet.</div>'}
+ </div>`;
+}
+
+function createAdPayment(ad){
+ if(!ad){
+  toast("Advertisement not found.");
+  return;
+ }
+
+ openModal("Advertisement payment",`
+  <div class="notice"><b>Advertisement charge: $5 USD</b><br>Duration: 3 days (72 hours). The advert will expire automatically after this period.</div>
+
+  <p style="margin:15px 0">You are paying for: <b>${esc(ad.title)}</b></p>
+  <p class="muted">Select the demo payment method.</p>
+
+  <div class="field">
+   <label>Payment method</label>
+   <select id="adPaymentMethod">
+    <option>Card payment (simulation)</option>
+    <option>M-Pesa (simulation)</option>
+    <option>PayPal (simulation)</option>
+   </select>
+  </div>
+
+  <button class="btn" style="width:100%" onclick="payForAd('${ad.id}')">Confirm simulated $5 payment</button>
+
+  <p class="muted" style="margin-top:12px">This does not charge your bank or mobile money account.</p>
+ `);
+}
+
+function payForAd(adId){
+ const ad=db.ads.find(a=>a.id===adId&&a.ownerId===session?.id);
+
+ if(!ad){
+  toast("Advertisement not found.");
+  return;
+ }
+
+ ad.paymentStatus="simulated_paid";
+ ad.paidAt=Date.now();
+ ad.expiresAt=Date.now()+AD_DURATION;
+ ad.status="active";
+ ad.paymentMethod=document.getElementById("adPaymentMethod")?.value||"Demo payment";
+ ad.paymentHistory ||= [];
+
+ ad.paymentHistory.push({
+  amount:AD_PRICE_USD,
+  date:new Date().toISOString(),
+  method:ad.paymentMethod
+ });
+
+ save();
+ closeModal();
+ renderPublic();
+ showPage("ads");
+
+ toast("Demo payment recorded. Your advert is active for 3 days.");
+}
+
+function renewAd(adId){
+ const ad=db.ads.find(a=>a.id===adId&&a.ownerId===session?.id);
+
+ if(!ad){
+  toast("Advertisement not found.");
+  return;
+ }
+
+ createAdPayment(ad);
+}
+
+function adminAdsHTML(){
+ expireAds();
+
+ return `<div class="panel">
+  <h3>Advertisement management</h3>
+  <p class="muted">Review advertisements, pause running adverts or remove adverts from the platform.</p>
+
+  ${db.ads.length?`<div class="table-wrap"><table>
+   <tr><th>Advertiser</th><th>Advertisement</th><th>Type</th><th>Payment</th><th>Status</th><th>Expiry</th><th>Actions</th></tr>
+
+   ${db.ads.map(a=>`<tr>
+    <td>${esc(db.users.find(u=>u.id===a.ownerId)?.name||"Unknown")}</td>
+    <td>${esc(a.title)}</td>
+    <td>${esc(a.type)}</td>
+    <td>${esc(a.paymentStatus||"Unpaid")}</td>
+    <td><span class="status ${a.status==="active"?"approved":"pending"}">${esc(a.status)}</span></td>
+    <td>${a.expiresAt?new Date(a.expiresAt).toLocaleString():"—"}</td>
+    <td>
+     ${a.status==="active"?`<button class="btn red small" onclick="changeAdStatus('${a.id}','paused')">Pause</button>`:""}
+     ${a.status==="paused"&&a.expiresAt>Date.now()?`<button class="btn small" onclick="changeAdStatus('${a.id}','active')">Activate</button>`:""}
+     <button class="btn red small" onclick="deleteAd('${a.id}')">Delete</button>
+    </td>
+   </tr>`).join("")}
+
+  </table></div>`:'<div class="empty">No advertisements submitted.</div>'}
+ </div>`;
+}
+
+function changeAdStatus(adId,status){
+ if(!isAdmin())return;
+
+ const a=db.ads.find(x=>x.id===adId);
+ if(!a)return;
+
+ if(status==="active"&&(!a.expiresAt||a.expiresAt<=Date.now())){
+  a.status="expired";
+  save();
+  showPage("adminAds");
+  toast("This advert has expired. The owner must pay $5 to renew.");
+  return;
+ }
+
+ a.status=status;
+ save();
+ renderPublic();
+ showPage("adminAds");
+ toast("Advertisement status updated.");
+}
+
+function deleteAd(adId){
+ if(!isAdmin())return;
+ if(!confirm("Permanently delete this advertisement?"))return;
+
+ db.ads=db.ads.filter(a=>a.id!==adId);
+ save();
+ renderPublic();
+ showPage("adminAds");
+ toast("Advertisement deleted.");
+}
+
+/* SOCIAL MEDIA MANAGEMENT */
+function socialHTML(){
+ return `<div class="panel">
+  <h3>Add social media platform</h3>
+  <p class="muted">Add the official social media pages for FUNDRAISE. They will appear on the public website.</p>
+
+  <form id="socialForm" style="margin-top:18px">
+   <div class="grid two">
+    <div class="field">
+     <label>Platform</label>
+     <select id="socialName">
+      <option>Facebook</option>
+      <option>Instagram</option>
+      <option>TikTok</option>
+      <option>YouTube</option>
+      <option>X</option>
+      <option>LinkedIn</option>
+      <option>WhatsApp</option>
+      <option>Telegram</option>
+      <option>Other</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Page URL</label>
+     <input id="socialURL" type="url" required placeholder="https://...">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Description (optional)</label>
+    <input id="socialDescription" placeholder="Official FUNDRAISE page">
+   </div>
+
+   <button class="btn">Add social media platform</button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>Current social media platforms</h3>
+
+  ${db.socialPlatforms.length?`<div class="table-wrap"><table>
+   <tr><th>Platform</th><th>URL</th><th>Description</th><th>Action</th></tr>
+
+   ${db.socialPlatforms.map(p=>`<tr>
+    <td>${esc(p.name)}</td>
+    <td><a class="link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open page</a></td>
+    <td>${esc(p.description||"—")}</td>
+    <td><button class="btn red small" onclick="deleteSocial('${p.id}')">Remove</button></td>
+   </tr>`).join("")}
+
+  </table></div>`:'<div class="empty">No social media platforms added yet.</div>'}
+ </div>`;
+}
+
+function renderSocial(){
+ const el=document.getElementById("publicSocialLinks");
+
+ el.innerHTML=db.socialPlatforms.map(p=>`
+  <div class="panel">
+   <h3>${esc(p.name)}</h3>
+   <p class="muted">${esc(p.description||"Follow FUNDRAISE")}</p>
+   <a class="link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visit ${esc(p.name)} →</a>
+  </div>`).join("");
+}
+
+function deleteSocial(platformId){
+ if(!isAdmin())return;
+
+ db.socialPlatforms=db.socialPlatforms.filter(p=>p.id!==platformId);
+ save();
+ showPage("social");
+ renderSocial();
+ toast("Social media platform removed.");
+}
+
+/* NAVIGATION */
+const userNav=[
+ ["dashboard","▦","Overview"],
+ ["campaigns","◎","My campaigns"],
+ ["create","＋","Create fundraiser"],
+ ["ads","📢","Advertisements"],
+ ["notifications","♢","Notifications"],
+ ["withdraw","↗","Withdraw funds"],
+ ["transactions","▤","My transactions"]
+];
+
+const adminNav=[
+ ["dashboard","▦","Overview"],
+ ["adminCampaigns","✓","Campaign approvals"],
+ ["adminUsers","♙","Manage users"],
+ ["adminAds","📢","Manage advertisements"],
+ ["social","🌐","Social media platforms"],
+ ["adminWithdrawals","↗","Withdrawal requests"],
+ ["wallet","▣","Platform wallet"],
+ ["adminTransactions","▤","All transactions"],
+ ["partners","⌂","Partner banks"],
+ ["settings","⚙","Platform settings"]
+];
+
+function buildNav(){
+ const nav=isAdmin()?adminNav:userNav;
+
+ document.getElementById("sideNav").innerHTML=nav.map(([p,ic,n])=>
+  `<button data-page="${p}" onclick="showPage('${p}')">${ic} &nbsp; ${n}</button>`
+ ).join("");
+}
+
+function showPage(page){
+ activePage=page;
+
+ document.getElementById("sidebar").classList.remove("open");
+
+ document.querySelectorAll("#sideNav button").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===page)
+ );
+
+ const titles={
+  dashboard:"Dashboard",
+  campaigns:"My campaigns",
+  create:"Create fundraiser",
+  ads:"My advertisements",
+  notifications:"Notifications",
+  withdraw:"Withdraw funds",
+  transactions:"My transactions",
+  adminCampaigns:"Campaign approvals",
+  adminUsers:"Manage users",
+  adminAds:"Advertisement management",
+  social:"Social media management",
+  adminWithdrawals:"Withdrawal management",
+  wallet:"Platform wallet",
+  adminTransactions:"All transactions",
+  partners:"Partner banks",
+  settings:"Platform settings",
+  profile:"My profile"
+ };
+
+ document.getElementById("pageTitle").textContent=titles[page]||page;
+
+ const adminPages=[
+  "adminCampaigns","adminUsers","adminAds","social",
+  "adminWithdrawals","wallet","adminTransactions","partners","settings"
+ ];
+
+ if(!isAdmin()&&adminPages.includes(page)){
+  toast("Administrator access only.");
+  return showPage("dashboard");
+ }
+
+ const views={
+  dashboard:dashboardHTML,
+  campaigns:myCampaignsHTML,
+  create:createHTML,
+  ads:adsHTML,
+  notifications:notificationsHTML,
+  withdraw:withdrawHTML,
+  transactions:transactionsHTML,
+  adminCampaigns:adminCampaignsHTML,
+  adminUsers:adminUsersHTML,
+  adminAds:adminAdsHTML,
+  social:socialHTML,
+  adminWithdrawals:adminWithdrawalsHTML,
+  wallet:walletHTML,
+  adminTransactions:adminTransactionsHTML,
+  partners:partnersHTML,
+  settings:settingsHTML,
+  profile:profileHTML
+ };
+
+ document.getElementById("pageContent").innerHTML=views[page]();
+ bindPage(page);
+}
+
+/* DASHBOARDS */
+function dashboardHTML(){
+ if(isAdmin()){
+  const pending=campaigns().filter(c=>c.status==="pending").length;
+  const pendingW=db.withdrawals.filter(w=>w.status==="pending").length;
+  const activeAds=db.ads.filter(a=>a.status==="active"&&a.expiresAt>Date.now()).length;
+
+  return `<div class="grid stats">
+   ${stat("💰","Wallet balance",money(db.wallet.balance),"Platform demo wallet")}
+   ${stat("📣","Campaigns",campaigns().length,"All submitted campaigns")}
+   ${stat("👥","Registered users",db.users.filter(u=>u.role==="user").length,"Member accounts")}
+   ${stat("📢","Active advertisements",activeAds,"Currently running")}
+  </div>
+
+  <div class="grid two" style="margin-top:20px">
+   <div class="panel">
+    <h3>Campaign review queue</h3>
+    <p class="muted">${pending} campaigns need your attention.</p>
+    <button class="btn" style="margin-top:15px" onclick="showPage('adminCampaigns')">Review campaigns</button>
+   </div>
+
+   <div class="panel">
+    <h3>Withdrawal requests</h3>
+    <p class="muted">${pendingW} requests are awaiting review.</p>
+    <button class="btn blue" style="margin-top:15px" onclick="showPage('adminWithdrawals')">Manage withdrawals</button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h3>Advertisement management</h3>
+   <p class="muted">${activeAds} advertisements are currently active.</p>
+   <button class="btn" onclick="showPage('adminAds')">Manage advertisements</button>
+  </div>
+
+  <div class="panel"><h3>Recent activity</h3>${recentActivityHTML()}</div>`;
+ }
+
+ const mine=userCampaigns();
+ const raised=mine.reduce((s,c)=>s+Number(c.raised||0),0);
+ const donations=db.donations.filter(d=>d.ownerId===session.id);
+ const pendingW=db.withdrawals.filter(w=>w.userId===session.id&&w.status==="pending").length;
+
+ return `<div class="grid stats">
+  ${stat("🎯","My campaigns",mine.length,"Including pending submissions")}
+  ${stat("💚","Total raised",money(raised),"Your published campaign totals")}
+  ${stat("🤝","Support transactions",donations.length,"Contributions received")}
+  ${stat("⌛","Pending withdrawals",pendingW,"Requests awaiting review")}
+ </div>
+
+ <div class="grid two" style="margin-top:20px">
+  <div class="panel">
+   <h3>Start a fundraiser</h3>
+   <p class="muted">Create a campaign and submit it for approval.</p>
+   <button class="btn" style="margin-top:15px" onclick="showPage('create')">Create campaign</button>
+  </div>
+
+  <div class="panel">
+   <h3>Advertisements</h3>
+   <p class="muted">Promote your personal project or business for $5 per 3 days.</p>
+   <button class="btn" style="margin-top:15px" onclick="showPage('ads')">Advertise now</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Notifications</h3>
+  <p class="muted">${userNotifications().filter(n=>!n.read).length} unread updates.</p>
+  <button class="btn light" style="margin-top:15px" onclick="showPage('notifications')">View notifications</button>
+ </div>
+
+ <div class="panel">
+  <h3>My latest campaigns</h3>
+  ${mine.length?mine.slice(0,4).map(c=>`
+   <div class="notification">
+    <div>
+     <b>${esc(c.title)}</b>
+     <div class="muted">${money(c.raised)} raised · ${esc(c.status)}</div>
+    </div>
+    <span class="status ${c.status}">${c.status}</span>
+   </div>`).join(""):'<div class="empty">You have not created a campaign yet.</div>'}
+ </div>`;
+}
+
+function stat(icon,label,value,foot){
+ return `<div class="panel stat">
+  <div class="stat-icon">${icon}</div>
+  <div class="number">${value}</div>
+  <div class="label">${label} · ${foot}</div>
+ </div>`;
+}
+
+function recentActivityHTML(){
+ const items=[
+  ...db.donations.map(d=>({date:d.date,text:"Demo contribution · "+money(d.amount)})),
+  ...campaigns().map(c=>({date:c.created,text:"Campaign submitted · "+c.title})),
+  ...db.withdrawals.map(w=>({date:w.date,text:"Withdrawal request · "+money(w.amount)}))
+ ].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,8);
+
+ return items.length?items.map(i=>`
+  <div class="notification">
+   <span>${esc(i.text)}</span>
+   <span class="muted">${esc(i.date)}</span>
+  </div>`).join(""):'<div class="empty">No activity yet.</div>';
+}
+
+/* CAMPAIGN CREATION */
+function createHTML(){
+ return `<div class="panel">
+  <h3>Submit a fundraising campaign</h3>
+  <p class="muted">Your campaign must be reviewed and approved by an administrator before it appears publicly.</p>
+
+  <form id="createCampaign" style="margin-top:20px">
+   <div class="grid two">
+    <div class="field">
+     <label>Campaign title</label>
+     <input id="cTitle" required maxlength="90">
+    </div>
+
+    <div class="field">
+     <label>Category</label>
+     <select id="cCategory">
+      <option>Medical & healthcare</option>
+      <option>Education</option>
+      <option>Community project</option>
+      <option>Emergency relief</option>
+      <option>Family support</option>
+      <option>Business & livelihood</option>
+      <option>Environment</option>
+      <option>Other</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Full campaign description</label>
+    <textarea id="cDescription" required minlength="30"></textarea>
+   </div>
+
+   <div class="grid two">
+    <div class="field">
+     <label>Fundraising target (KSh)</label>
+     <input id="cTarget" type="number" min="100" required>
+    </div>
+
+    <div class="field">
+     <label>Campaign image URL (optional)</label>
+     <input id="cImage" type="url">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Beneficiary / organisation name</label>
+    <input id="cBeneficiary" required>
+   </div>
+
+   <div class="field">
+    <label>Verification information</label>
+    <textarea id="cVerification" required></textarea>
+   </div>
+
+   <button class="btn">Submit for admin approval</button>
+  </form>
+
+  <div class="notice">Your submission will have PENDING status until approved.</div>
+ </div>`;
+}
+
+function myCampaignsHTML(){
+ const list=userCampaigns();
+
+ return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+  <p class="muted">Track your submitted and published campaigns.</p>
+  <button class="btn" onclick="showPage('create')">+ New campaign</button>
+ </div>
+
+ ${list.length?`<div class="grid campaign-grid">
+  ${list.map(c=>`
+   <div>
+    ${campaignCard(c,false)}
+    <div style="margin-top:8px"><span class="status ${c.status}">${c.status}</span></div>
+   </div>`).join("")}
+ </div>`:'<div class="panel empty">You have not submitted any campaigns yet.</div>'}`;
+}
+
+/* NOTIFICATIONS */
+function userNotifications(){
+ return db.notifications.filter(n=>n.userId===session.id);
+}
+
+function notificationsHTML(){
+ const list=userNotifications();
+
+ return `<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <h3>Your notifications</h3>
+   <button class="btn light small" onclick="markAllRead()">Mark all read</button>
+  </div>
+
+  ${list.length?list.map(n=>`
+   <div class="notification ${n.read?"":"unread"}">
+    <div>
+     <b>${esc(n.title)}</b>
+     <p class="muted">${esc(n.message)}</p>
+     <small class="muted">${esc(n.date)}</small>
+    </div>
+    <span class="status">${n.read?"Read":"New"}</span>
+   </div>`).join(""):'<div class="empty">No notifications yet.</div>'}
+ </div>`;
+}
+
+function markAllRead(){
+ userNotifications().forEach(n=>n.read=true);
+ save();
+ showPage("notifications");
+ toast("Notifications marked as read.");
+}
+
+/* WITHDRAWALS */
+function withdrawHTML(){
+ const mine=db.withdrawals.filter(w=>w.userId===session.id);
+
+ return `<div class="grid two">
+  <div class="panel">
+   <h3>Request a withdrawal</h3>
+   <p class="muted">Requests require admin review.</p>
+
+   <form id="withdrawForm" style="margin-top:18px">
+    <div class="field">
+     <label>Campaign</label>
+     <select id="withdrawCampaign" required>
+      <option value="">Choose campaign</option>
+      ${userCampaigns().filter(c=>c.status==="approved"&&c.raised>0).map(c=>`
+       <option value="${c.id}">${esc(c.title)} · ${money(c.raised)}</option>`).join("")}
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Amount (KSh)</label>
+     <input id="withdrawAmount" type="number" min="100" required>
+    </div>
+
+    <div class="field">
+     <label>Withdrawal method</label>
+     <select id="withdrawMethod">
+      <option value="M-Pesa">M-Pesa</option>
+      <option value="Airtel Money">Airtel Money</option>
+      <option value="Bank transfer">International bank transfer</option>
+     </select>
+    </div>
+
+    <div id="mobileFields">
+     <div class="field">
+      <label>Mobile money phone number</label>
+      <input id="withdrawPhone" placeholder="+2547XXXXXXXX">
+     </div>
+    </div>
+
+    <div id="bankFields" class="hidden">
+     <div class="field">
+      <label>Country</label>
+      <select id="bankCountry">${Object.keys(BANKS).map(c=>`<option>${c}</option>`).join("")}</select>
+     </div>
+
+     <div class="field">
+      <label>Bank</label>
+      <select id="bankName"></select>
+     </div>
+
+     <div class="field">
+      <label>Account holder name</label>
+      <input id="accountHolder">
+     </div>
+
+     <div class="field">
+      <label>Account number / IBAN</label>
+      <input id="accountNumber">
+     </div>
+
+     <div class="field">
+      <label>SWIFT / BIC</label>
+      <input id="swift">
+     </div>
+    </div>
+
+    <button class="btn">Submit withdrawal request</button>
+   </form>
+
+   <div class="notice">Never submit actual bank details to this demo.</div>
+  </div>
+
+  <div class="panel">
+   <h3>Withdrawal information</h3>
+   <p class="muted">Payment partners must be onboarded and verified before real payouts are enabled.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>My withdrawal requests</h3>
+  ${withdrawalTable(mine)}
+ </div>`;
+}
+
+function withdrawalTable(list){
+ return list.length?`
+  <div class="table-wrap">
+   <table>
+    <tr><th>Date</th><th>Amount</th><th>Method</th><th>Status</th><th>Reference</th></tr>
+    ${list.map(w=>`
+     <tr>
+      <td>${esc(w.date)}</td>
+      <td>${money(w.amount)}</td>
+      <td>${esc(w.method)}</td>
+      <td><span class="status ${w.status}">${w.status}</span></td>
+      <td>${esc(w.reference||"—")}</td>
+     </tr>`).join("")}
+   </table>
+  </div>`:'<div class="empty">No withdrawal requests yet.</div>';
+}
+
+function transactionsHTML(){
+ const list=db.donations.filter(d=>d.ownerId===session.id);
+
+ return `<div class="panel">
+  <h3>Campaign support history</h3>
+  <p class="muted">Individual donor amounts are not shown to campaign owners in this view.</p>
+
+  ${list.length?`
+   <div class="table-wrap">
+    <table>
+     <tr><th>Date</th><th>Campaign</th><th>Supporter</th><th>Status</th></tr>
+     ${list.map(d=>`
+      <tr>
+       <td>${esc(d.date)}</td>
+       <td>${esc(campaigns().find(c=>c.id===d.campaignId)?.title||"Campaign")}</td>
+       <td>${esc(d.donorName)}</td>
+       <td><span class="status completed">Recorded (demo)</span></td>
+      </tr>`).join("")}
+    </table>
+   </div>`:'<div class="empty">No campaign contributions recorded.</div>'}
+ </div>`;
+}
+
+/* ADMIN CAMPAIGNS */
+function adminCampaignsHTML(){
+ const list=campaigns().filter(c=>c.status==="pending");
+
+ return `<div class="panel">
+  <h3>Pending campaign approvals (${list.length})</h3>
+  <p class="muted">Review campaign details before publishing.</p>
+
+  ${list.length?list.map(c=>`
+   <div class="notification">
+    <div style="flex:1">
+     <b>${esc(c.title)}</b>
+     <p class="muted">${esc(c.category)} · Target ${money(c.target)}</p>
+     <p style="margin:9px 0">${esc(c.description)}</p>
+     <p class="muted">Beneficiary: ${esc(c.beneficiary)} · Submitted by ${esc(db.users.find(u=>u.id===c.ownerId)?.name||"Unknown")}</p>
+     <p class="muted">Verification: ${esc(c.verification)}</p>
+     <button class="btn small" onclick="approveCampaign('${c.id}')">Approve & publish</button>
+     <button class="btn red small" onclick="rejectCampaign('${c.id}')">Reject</button>
+    </div>
+   </div>`).join(""):'<div class="empty">No campaigns waiting for approval.</div>'}
+ </div>
+
+ <div class="panel">
+  <h3>Published and rejected campaigns</h3>
+  ${campaignTable(campaigns().filter(c=>c.status!=="pending"))}
+ </div>`;
+}
+
+function approveCampaign(cid){
+ const c=campaigns().find(x=>x.id===cid);
+ if(!c)return;
+
+ c.status="approved";
+ c.approvedAt=new Date().toLocaleString();
+
+ notify(c.ownerId,"Your fundraiser is approved",`Your campaign "${c.title}" has been approved and is now published.`);
+
+ save();
+ showPage("adminCampaigns");
+ renderPublic();
+ toast("Campaign approved and published.");
+}
+
+function rejectCampaign(cid){
+ const c=campaigns().find(x=>x.id===cid);
+ if(!c)return;
+
+ openModal("Reject campaign",`
+  <div class="field">
+   <label>Reason for rejection</label>
+   <textarea id="rejectReason" required></textarea>
+  </div>
+  <button class="btn red" onclick="confirmReject('${cid}')">Confirm rejection</button>
+ `);
+}
+
+function confirmReject(cid){
+ const c=campaigns().find(x=>x.id===cid);
+ if(!c)return;
+
+ const reason=document.getElementById("rejectReason").value.trim();
+ if(!reason){toast("Enter a reason.");return}
+
+ c.status="rejected";
+ c.rejectionReason=reason;
+
+ notify(c.ownerId,"Campaign needs changes",`Your campaign "${c.title}" was not approved. Reason: ${reason}`);
+
+ save();
+ closeModal();
+ showPage("adminCampaigns");
+ toast("Campaign rejected.");
+}
+
+function campaignTable(list){
+ return list.length?`
+  <div class="table-wrap">
+   <table>
+    <tr><th>Campaign</th><th>Owner</th><th>Target</th><th>Raised</th><th>Status</th></tr>
+    ${list.map(c=>`
+     <tr>
+      <td>${esc(c.title)}</td>
+      <td>${esc(db.users.find(u=>u.id===c.ownerId)?.name||"—")}</td>
+      <td>${money(c.target)}</td>
+      <td>${money(c.raised)}</td>
+      <td><span class="status ${c.status}">${c.status}</span></td>
+     </tr>`).join("")}
+   </table>
+  </div>`:'<div class="empty">No campaigns found.</div>';
+}
+
+/* ADMIN USERS */
+function adminUsersHTML(){
+ const list=db.users.filter(u=>u.role==="user");
+
+ return `<div class="panel">
+  <h3>Registered members (${list.length})</h3>
+
+  <div class="table-wrap">
+   <table>
+    <tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+    ${list.map(u=>`
+     <tr>
+      <td>${esc(u.name)}</td>
+      <td>${esc(u.email)}</td>
+      <td>${esc(u.created)}</td>
+      <td><span class="status ${u.status==="active"?"approved":"rejected"}">${u.status}</span></td>
+      <td><button class="btn small ${u.status==="active"?"red":"light"}" onclick="toggleUser('${u.id}')">${u.status==="active"?"Suspend":"Activate"}</button></td>
+     </tr>`).join("")}
+   </table>
+  </div>
+ </div>`;
+}
+
+function toggleUser(uid){
+ const u=db.users.find(x=>x.id===uid&&x.role==="user");
+ if(!u)return;
+
+ u.status=u.status==="active"?"suspended":"active";
+ save();
+ showPage("adminUsers");
+ toast("User status updated.");
+}
+
+/* ADMIN WITHDRAWALS */
+function adminWithdrawalsHTML(){
+ const list=db.withdrawals;
+
+ return `<div class="panel">
+  <h3>Withdrawal requests</h3>
+  <p class="muted">Review, approve or reject requests.</p>
+
+  ${list.length?`
+   <div class="table-wrap">
+    <table>
+     <tr><th>User</th><th>Amount</th><th>Method</th><th>Destination</th><th>Status</th><th>Actions</th></tr>
+     ${list.map(w=>`
+      <tr>
+       <td>${esc(db.users.find(u=>u.id===w.userId)?.name||"Unknown")}</td>
+       <td>${money(w.amount)}</td>
+       <td>${esc(w.method)}</td>
+       <td>${esc(w.destination)}</td>
+       <td><span class="status ${w.status}">${w.status}</span></td>
+       <td>
+        ${w.status==="pending"?`
+         <button class="btn small" onclick="approveWithdrawal('${w.id}')">Approve</button>
+         <button class="btn red small" onclick="rejectWithdrawal('${w.id}')">Reject</button>`:"—"}
+       </td>
+      </tr>`).join("")}
+    </table>
+   </div>`:'<div class="empty">No withdrawal requests.</div>'}
+ </div>`;
+}
+
+function approveWithdrawal(wid){
+ const w=db.withdrawals.find(x=>x.id===wid&&x.status==="pending");
+ if(!w)return;
+
+ openModal("Confirm payout approval",`
+  <p>Approve the demo withdrawal of <b>${money(w.amount)}</b>?</p>
+  <div class="notice">This records an approval only. It does not send real money.</div>
+  <button class="btn" onclick="confirmWithdrawal('${wid}')">Confirm approval</button>
+ `);
+}
+
+function confirmWithdrawal(wid){
+ const w=db.withdrawals.find(x=>x.id===wid&&x.status==="pending");
+ if(!w)return;
+
+ w.status="approved";
+ w.reference="DEMO-"+Math.random().toString(36).slice(2,9).toUpperCase();
+
+ notify(w.userId,"Withdrawal approved",`Your withdrawal request of ${money(w.amount)} has been approved in the demo.`);
+
+ save();
+ closeModal();
+ showPage("adminWithdrawals");
+ toast("Demo withdrawal approved.");
+}
+
+function rejectWithdrawal(wid){
+ const w=db.withdrawals.find(x=>x.id===wid);
+ if(!w)return;
+
+ w.status="rejected";
+ notify(w.userId,"Withdrawal not approved","Your withdrawal request was not approved.");
+
+ save();
+ showPage("adminWithdrawals");
+ toast("Request rejected.");
+}
+
+/* ADMIN WALLET */
+function walletHTML(){
+ return `<div class="notice">This browser demo is not a real wallet.</div>
+
+  <div class="grid stats">
+   ${stat("💰","Demo wallet balance",money(db.wallet.balance),"Simulated incoming funds")}
+   ${stat("🤝","Gross donations",money(db.wallet.totalDonations),"Recorded demo donations")}
+   ${stat("⚙️","Platform fees",money(db.wallet.totalFees),"Illustrative fee amount")}
+   ${stat("📊","Platform fee",db.settings.fee+"%","Current demo configuration")}
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+   <h3>Wallet controls</h3>
+   <button class="btn light" onclick="showPage('adminTransactions')">View transactions</button>
+   <button class="btn light" onclick="exportAdminCSV()">Export demo ledger</button>
+  </div>`;
+}
+
+function adminTransactionsHTML(){
+ return `<div class="panel">
+  <h3>Donation ledger</h3>
+  <p class="muted">Administrator view of simulated donations and fee breakdowns.</p>
+
+  ${db.donations.length?`
+   <div class="table-wrap">
+    <table>
+     <tr><th>Date</th><th>Campaign</th><th>Gross</th><th>Demo fee</th><th>Net campaign credit</th><th>Method</th></tr>
+     ${db.donations.map(d=>`
+      <tr>
+       <td>${esc(d.date)}</td>
+       <td>${esc(campaigns().find(c=>c.id===d.campaignId)?.title||"—")}</td>
+       <td>${money(d.amount)}</td>
+       <td>${money(d.fee)}</td>
+       <td>${money(d.net)}</td>
+       <td>${esc(d.method)}</td>
+      </tr>`).join("")}
+    </table>
+   </div>`:'<div class="empty">No donations yet.</div>'}
+ </div>`;
+}
+
+/* PARTNER BANKS */
+function partnersHTML(){
+ return `<div class="panel">
+  <h3>Banking and payment partners</h3>
+  <p class="muted">Manage partner directory entries in this demo.</p>
+
+  <form id="partnerForm" class="grid two" style="margin-top:18px">
+   <div class="field">
+    <label>Partner institution</label>
+    <input id="partnerName" required>
+   </div>
+
+   <div class="field">
+    <label>Country</label>
+    <select id="partnerCountry">${Object.keys(BANKS).map(c=>`<option>${c}</option>`).join("")}</select>
+   </div>
+
+   <div class="field">
+    <label>Integration status</label>
+    <select id="partnerStatus">
+     <option>Directory only</option>
+     <option>Onboarding</option>
+     <option>Integration pending</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Contact email (optional)</label>
+    <input id="partnerEmail" type="email">
+   </div>
+
+   <button class="btn">Add partner entry</button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>Partner directory</h3>
+
+  ${db.partners.length?`
+   <div class="table-wrap">
+    <table>
+     <tr><th>Institution</th><th>Country</th><th>Status</th><th>Contact</th></tr>
+     ${db.partners.map(p=>`
+      <tr>
+       <td>${esc(p.name)}</td>
+       <td>${esc(p.country)}</td>
+       <td>${esc(p.status)}</td>
+       <td>${esc(p.email||"—")}</td>
+      </tr>`).join("")}
+    </table>
+   </div>`:'<div class="empty">No partner institutions added.</div>'}
+ </div>`;
+}
+
+/* SETTINGS */
+function settingsHTML(){
+ return `<div class="panel">
+  <h3>Platform monetisation settings</h3>
+  <p class="muted">Configure the illustrative commission deducted from each simulated donation.</p>
+
+  <form id="feeForm" style="margin-top:18px">
+   <div class="field">
+    <label>Platform commission (%)</label>
+    <input id="feeValue" type="number" min="0" max="20" step=".5" value="${db.settings.fee}">
+   </div>
+   <button class="btn">Save fee settings</button>
+  </form>
+
+  <div class="notice">This fee is only a demo calculation.</div>
+ </div>`;
+}
+
+function profileHTML(){
+ const u=getUser();
+
+ return `<div class="panel">
+  <h3>My account</h3>
+  <p class="muted">Your profile information.</p>
+
+  <div style="margin-top:20px">
+   <b>${esc(u.name)}</b>
+   <p class="muted">${esc(u.email)}</p>
+   <p class="muted">Account type: ${esc(u.role)} · Joined ${esc(u.created)}</p>
+  </div>
+ </div>`;
+}
+
+/* FORM EVENTS */
+function bindPage(page){
+
+ if(page==="create"){
+  document.getElementById("createCampaign").onsubmit=e=>{
+   e.preventDefault();
+
+   const c={
+    id:id(),
+    ownerId:session.id,
+    title:document.getElementById("cTitle").value.trim(),
+    category:document.getElementById("cCategory").value,
+    description:document.getElementById("cDescription").value.trim(),
+    target:Number(document.getElementById("cTarget").value),
+    image:document.getElementById("cImage").value.trim(),
+    beneficiary:document.getElementById("cBeneficiary").value.trim(),
+    verification:document.getElementById("cVerification").value.trim(),
+    raised:0,
+    status:"pending",
+    created:new Date().toLocaleString()
+   };
+
+   if(c.description.length<30||c.target<100){
+    toast("Check the description and target amount.");
+    return;
+   }
+
+   if(c.image&&!validWebURL(c.image)){
+    toast("Enter a valid image URL.");
+    return;
+   }
+
+   campaigns().unshift(c);
+   save();
+
+   notify("official-admin-account","New campaign awaiting review",`${c.title} was submitted for approval.`);
+
+   toast("Campaign submitted for admin approval.");
+   showPage("campaigns");
+  };
+ }
+
+ /* FIXED ADVERTISEMENT UPLOAD HANDLER */
+ if(page==="ads"){
+  const adForm=document.getElementById("adForm");
+
+  adForm.onsubmit=async function(e){
+   e.preventDefault();
+
+   const button=adForm.querySelector("button[type='submit']");
+   const originalText=button.textContent;
+
+   button.disabled=true;
+   button.textContent="Uploading image...";
+
+   let ad=null;
+
+   try{
+    const link=document.getElementById("adLink").value.trim();
+    const imageFile=document.getElementById("adImage").files[0];
+    const title=document.getElementById("adTitle").value.trim();
+    const description=document.getElementById("adDescription").value.trim();
+
+    if(!title||!description){
+     throw new Error("Please complete the advertisement details.");
+    }
+
+    if(description.length<10){
+     throw new Error("Advertisement description must contain at least 10 characters.");
+    }
+
+    if(link&&!validWebURL(link)){
+     throw new Error("Please enter a valid website link.");
+    }
+
+    // Read and compress the selected image.
+    const image=await readAdImage(imageFile);
+
+    ad={
+     id:id(),
+     ownerId:session.id,
+     type:document.getElementById("adType").value,
+     title,
+     description,
+     image,
+     link,
+     status:"unpaid",
+     paymentStatus:"unpaid",
+     createdAt:Date.now(),
+     expiresAt:null
+    };
+
+    // Add the advert and attempt to save it.
+    db.ads.unshift(ad);
+
+    try{
+     save();
+    }catch(storageError){
+     db.ads=db.ads.filter(a=>a.id!==ad.id);
+
+     throw new Error(
+      "Browser storage is full. Try a smaller image or remove old advertisements."
+     );
+    }
+
+    // Open the existing advertisement payment process.
+    createAdPayment(ad);
+
+   }catch(error){
+    toast(error.message||"Advertisement upload failed.");
+   }finally{
+    button.disabled=false;
+    button.textContent=originalText;
+   }
+  };
+ }
+
+ if(page==="social"){
+  document.getElementById("socialForm").onsubmit=e=>{
+   e.preventDefault();
+
+   const url=document.getElementById("socialURL").value.trim();
+
+   if(!validWebURL(url)){
+    toast("Enter a valid http or https link.");
+    return;
+   }
+
+   db.socialPlatforms.push({
+    id:id(),
+    name:document.getElementById("socialName").value,
+    url,
+    description:document.getElementById("socialDescription").value.trim()
+   });
+
+   save();
+   showPage("social");
+   renderSocial();
+   toast("Social media platform added.");
+  };
+ }
+
+ if(page==="withdraw"){
+  const method=document.getElementById("withdrawMethod");
+
+  const update=()=>{
+   const bank=method.value==="Bank transfer";
+
+   document.getElementById("bankFields").classList.toggle("hidden",!bank);
+   document.getElementById("mobileFields").classList.toggle("hidden",bank);
+  };
+
+  method.onchange=update;
+  update();
+  updateBankOptions();
+
+  document.getElementById("bankCountry").onchange=updateBankOptions;
+
+  document.getElementById("withdrawForm").onsubmit=e=>{
+   e.preventDefault();
+
+   const cid=document.getElementById("withdrawCampaign").value;
+   const c=campaigns().find(x=>x.id===cid&&x.ownerId===session.id);
+   const amount=Number(document.getElementById("withdrawAmount").value);
+
+   if(!c||amount<=0){
+    toast("Select a campaign and enter a valid amount.");
+    return;
+   }
+
+   const already=db.withdrawals.filter(w=>
+    w.campaignId===cid&&["pending","approved"].includes(w.status)
+   ).reduce((s,w)=>s+w.amount,0);
+
+   if(amount>Number(c.raised)-already){
+    toast("Requested amount exceeds available campaign proceeds.");
+    return;
+   }
+
+   const method=document.getElementById("withdrawMethod").value;
+   let destination="";
+
+   if(method==="Bank transfer"){
+    destination=[
+     document.getElementById("bankCountry").value,
+     document.getElementById("bankName").value,
+     document.getElementById("accountHolder").value,
+     document.getElementById("accountNumber").value,
+     document.getElementById("swift").value
+    ].join(" · ");
+
+    if(!document.getElementById("accountHolder").value||!document.getElementById("accountNumber").value){
+     toast("Complete the demo bank fields.");
+     return;
+    }
+   }else{
+    destination=document.getElementById("withdrawPhone").value.trim();
+
+    if(!destination){
+     toast("Enter a mobile money number.");
+     return;
+    }
+   }
+
+   db.withdrawals.unshift({
+    id:id(),
+    userId:session.id,
+    campaignId:cid,
+    amount,
+    method,
+    destination,
+    status:"pending",
+    date:new Date().toLocaleString()
+   });
+
+   notify("official-admin-account","New withdrawal request",`${getUser().name} requested ${money(amount)}.`);
+
+   save();
+   toast("Withdrawal request submitted.");
+   showPage("withdraw");
+  };
+ }
+
+ if(page==="partners"){
+  document.getElementById("partnerForm").onsubmit=e=>{
+   e.preventDefault();
+
+   db.partners.push({
+    name:document.getElementById("partnerName").value,
+    country:document.getElementById("partnerCountry").value,
+    status:document.getElementById("partnerStatus").value,
+    email:document.getElementById("partnerEmail").value
+   });
+
+   save();
+   showPage("partners");
+   toast("Partner entry added.");
+  };
+ }
+
+ if(page==="settings"){
+  document.getElementById("feeForm").onsubmit=e=>{
+   e.preventDefault();
+
+   const fee=Number(document.getElementById("feeValue").value);
+
+   if(fee<0||fee>20){
+    toast("Enter a fee between 0 and 20%.");
+    return;
+   }
+
+   db.settings.fee=fee;
+   save();
+
+   toast("Demo fee setting saved.");
+   showPage("settings");
+  };
+ }
+}
+
+function updateBankOptions(){
+ const country=document.getElementById("bankCountry")?.value;
+ const bank=document.getElementById("bankName");
+
+ if(!bank)return;
+
+ bank.innerHTML=(BANKS[country]||[]).map(b=>`<option>${esc(b)}</option>`).join("");
+}
+
+function exportAdminCSV(){
+ if(!isAdmin())return;
+
+ const rows=[
+  ["Date","Campaign","Gross","Fee","Net","Method"],
+  ...db.donations.map(d=>[
+   d.date,
+   campaigns().find(c=>c.id===d.campaignId)?.title||"",
+   d.amount,
+   d.fee,
+   d.net,
+   d.method
+  ])
+ ];
+
+ downloadCSV(rows,"fundraise-demo-ledger.csv");
+}
+
+function downloadCSV(rows,name){
+ const csv=rows.map(r=>
+  r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")
+ ).join("\n");
+
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download=name;
+ a.click();
+
+ URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
